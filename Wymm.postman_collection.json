@@ -1,0 +1,948 @@
+{
+	"info": {
+		"_postman_id": "3a4017a7-ba33-4581-beda-2f21f680607d",
+		"name": "Wymm",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44766693",
+		"_collection_link": "https://intermexengineering.postman.co/workspace/Manuel~abd6812b-fe39-47bc-8ba4-3fa3d9b9dfe3/collection/44766693-3a4017a7-ba33-4581-beda-2f21f680607d?action=share&source=collection_link&creator=44766693"
+	},
+	"item": [
+		{
+			"name": "Auth Phone",
+			"item": [
+				{
+					"name": "OTP by Phone",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Generate 8-digit random number\r",
+									"let randomPhone = Math.floor(10000000 + Math.random() * 90000000);\r",
+									"\r",
+									"// Combine with country code +502 (Guatemala) to make E.164 format\r",
+									"let fullPhoneNumber = `+502${randomPhone}`;\r",
+									"\r",
+									"// Set the variable with the full number\r",
+									"pm.variables.set(\"PhoneNumber\", fullPhoneNumber);\r",
+									"\r",
+									"// Optional: set country code variable\r",
+									"pm.variables.set(\"CountryCode\", \"GT\");\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"jsonData = pm.response.json();\r",
+									"pm.collectionVariables.set(\"PhoneResult\", jsonData.sessionId);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phoneNumber\": \"+50212341234\",\n  \"countryCode\": \"GT\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Auth/otp/phone",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"otp",
+								"phone"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate OTP",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Generate 8-digit random number\r",
+									"let randomPhone = Math.floor(10000000 + Math.random() * 90000000);\r",
+									"\r",
+									"// Combine with country code +502 (Guatemala) to make E.164 format\r",
+									"let fullPhoneNumber = `+502${randomPhone}`;\r",
+									"\r",
+									"// Set the variable with the full number\r",
+									"pm.variables.set(\"PhoneNumber\", fullPhoneNumber);\r",
+									"\r",
+									"// Optional: set country code variable\r",
+									"pm.variables.set(\"CountryCode\", \"GT\");\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"1111\",\n  \"sessionId\": \"{{PhoneResult}}\",\n  \"device\": \"Mobile\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Auth/token",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth Email",
+			"item": [
+				{
+					"name": "OTP by Email",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"jsonData = pm.response.json();\r",
+									"pm.collectionVariables.set(\"sessionIdEmail\", jsonData.sessionId);\r",
+									"console.log('Session ID Email:', jsonData.sessionId);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{$randomEmail}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Auth/otp/email",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"otp",
+								"email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate OTP",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Generate 8-digit random number\r",
+									"let randomPhone = Math.floor(10000000 + Math.random() * 90000000);\r",
+									"\r",
+									"// Combine with country code +502 (Guatemala) to make E.164 format\r",
+									"let fullPhoneNumber = `+502${randomPhone}`;\r",
+									"\r",
+									"// Set the variable with the full number\r",
+									"pm.variables.set(\"PhoneNumber\", fullPhoneNumber);\r",
+									"\r",
+									"// Optional: set country code variable\r",
+									"pm.variables.set(\"CountryCode\", \"GT\");\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"jsonData = pm.response.json();\r",
+									"pm.collectionVariables.set(\"bearsession\", jsonData.token);\r",
+									"console.log('Bear sesssion:', jsonData.token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"1111\",\n  \"sessionId\": \"{{sessionIdEmail}}\",\n  \"device\": \"Desktop\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Auth/token",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Countries",
+			"item": [
+				{
+					"name": "Countries",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Countries?PageSize=10&PageNumber=1&Search=",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Countries"
+							],
+							"query": [
+								{
+									"key": "PageSize",
+									"value": "10"
+								},
+								{
+									"key": "PageNumber",
+									"value": "1"
+								},
+								{
+									"key": "Search",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Upload",
+			"item": [
+				{
+					"name": "Upload Image",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"jsonData = pm.response.json();\r",
+									"pm.collectionVariables.set(\"documentId\", jsonData.documentId);\r",
+									"console.log('Document ID:', jsonData.documentId);\r",
+									"pm.collectionVariables.set(\"patronId\", jsonData.patronId);\r",
+									"console.log('Document ID:', jsonData.patronId);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/Usuario001/Documents/Jerry/Wynn/SAMPLE_PASSPORT_FAKE.jpg"
+								},
+								{
+									"key": "documentType",
+									"value": "Passport",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Upload/image",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Upload",
+								"image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Compress Image",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/Usuario001/Pictures/Captura.PNG"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Upload/image/compress?storageDirectoryName=",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Upload",
+								"image",
+								"compress"
+							],
+							"query": [
+								{
+									"key": "storageDirectoryName",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Me",
+			"item": [
+				{
+					"name": "Get Session State",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Me/session/state",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Me",
+								"session",
+								"state"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Document",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIyNjIiLCJlbWFpbCI6IlZlcm5vbjczQHlhaG9vLmNvbSIsIm5iZiI6MTc1ODM4NzA5MiwiZXhwIjoxNzU4MzkwNjkyLCJpYXQiOjE3NTgzODcwOTIsImlzcyI6Ild5bm5DRUMiLCJhdWQiOiJXeW5uQ0VDVXNlcnMifQ.0rZmsiETrvx7YayQ7oy9Dm4cB92AL655E8YT7x2Bi3w"
+							}
+						],
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Me/documents/{{documentId}}",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Me",
+								"documents",
+								"{{documentId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get OcrCheck Result",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Me/documents/{{documentId}}/ocr-check-result",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Me",
+								"documents",
+								"{{documentId}}",
+								"ocr-check-result"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create or Update Address",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"countryCode\": \"{{$randomCountryCode}}\",\n  \"streetAddress\": \"{{$randomStreetAddress}}\",\n  \"city\": \"{{$randomCity}}\",\n  \"region\": \"CA\",\n  \"zipCode\": \"90001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Me/addresses",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Me",
+								"addresses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Kyc Check",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"patronId\": {{patronId}},\n  \"email\": \"{{$randomEmail}}\",\n  \"phoneNumber\": \"+50212341234\",\n  \"isMarketingOptIn\": true, \n  \"countryCode\": \"{{$randomCountryCode}}\",\n  \"streetAddress\": \"{{$randomStreetAddress}}\",\n  \"city\": \"{{$randomCity}}\",\n  \"region\": \"CA\",\n  \"zipCode\": \"90001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Me/addresses",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Me",
+								"addresses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Kyc Check Results",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Me/kyc-checks/results",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Me",
+								"kyc-checks",
+								"results"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notification",
+			"item": [
+				{
+					"name": "Compliance Check Connection",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearsession}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Notification/negotiate",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Notification",
+								"negotiate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Internal",
+			"item": [
+				{
+					"name": "Trigger KYC Check for Patron​",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"patronId\": {{patronId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Internal/kyc-check/",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Internal",
+								"kyc-check",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Trigger KYC Check",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"startDate\": \"2025-09-15\",\n  \"endDate\": \"2025-09-25\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-container-cec-wynn-uae-plana.greenpond-5e2e5c67.centralus.azurecontainerapps.io/api/Internal/kyc-check",
+							"protocol": "https",
+							"host": [
+								"dev-container-cec-wynn-uae-plana",
+								"greenpond-5e2e5c67",
+								"centralus",
+								"azurecontainerapps",
+								"io"
+							],
+							"path": [
+								"api",
+								"Internal",
+								"kyc-check"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"// ✅ Check: Status code is 200 OK\r",
+					"pm.test(\"Status code is 200\", function () {\r",
+					"    pm.response.to.have.status(200);\r",
+					"});\r",
+					"/* ✅ Verificar tiempo de respuesta */\r",
+					"pm.test(\"Response time is below 1000ms\", () => {\r",
+					"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "EmailResult",
+			"value": ""
+		},
+		{
+			"key": "sessionIdEmail",
+			"value": ""
+		},
+		{
+			"key": "PhoneResult",
+			"value": ""
+		},
+		{
+			"key": "documentId",
+			"value": ""
+		},
+		{
+			"key": "bearsession",
+			"value": ""
+		},
+		{
+			"key": "patronId",
+			"value": ""
+		}
+	]
+}
